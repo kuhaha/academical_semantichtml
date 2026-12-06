@@ -14,7 +14,8 @@ from sqlalchemy.orm import Session, sessionmaker
 from academical_pipeline.agents.extractor import ExtractionDeps, calendar_agent
 from academical_pipeline.agents.normalizer import normalize_title
 from academical_pipeline.db.models import AcademicEvent, EventTitleMapping, RawDocument
-from academical_pipeline.ingestion.preprocessor import PreprocessedDocument, preprocess_calendar_file
+from academical_pipeline.ingestion.preprocessor import PreprocessedDocument
+from academical_pipeline.ingestion.staging import load_for_extraction
 from academical_pipeline.schemas.extraction import AcademicCalendarExtraction
 
 logger = logging.getLogger(__name__)
@@ -27,6 +28,7 @@ class CalendarTask:
     academic_year: int
     source_url: str
     local_file_path: Path
+    staging_html_path: Path | None = None
 
 
 @dataclass(slots=True)
@@ -34,6 +36,7 @@ class BatchSummary:
     total: int = 0
     succeeded: int = 0
     skipped_unchanged: int = 0
+    skipped_unreviewed: int = 0
     failed: int = 0
     errors: list[tuple[str, str]] = field(default_factory=list)
 
@@ -42,14 +45,18 @@ class CalendarBatchRunner:
     def __init__(
         self,
         session_factory: sessionmaker[Session],
+        staging_dir: Path | None = None,
         max_concurrency: int = 5,
         force_reextract: bool = False,
+        require_reviewed: bool = False,
         model_name: str = "openai:gpt-4o",
     ) -> None:
         self.session_factory = session_factory
+        self.staging_dir = staging_dir
         self.semaphore = asyncio.Semaphore(max_concurrency)
         self.db_write_lock = asyncio.Lock()
         self.force_reextract = force_reextract
+        self.require_reviewed = require_reviewed
         self.model_name = model_name
 
     async def run_batch(self, tasks: list[CalendarTask]) -> BatchSummary:
@@ -57,21 +64,44 @@ class CalendarBatchRunner:
         await asyncio.gather(*(self._process_single_task(t, summary) for t in tasks))
         return summary
 
+    def _resolve_staging_path(self, task: CalendarTask) -> Path | None:
+        if task.staging_html_path is not None:
+            return task.staging_html_path
+        if self.staging_dir is not None:
+            return (
+                self.staging_dir
+                / task.university_code
+                / str(task.academic_year)
+                / f"{task.local_file_path.stem}.html"
+            )
+        return None
+
     async def _process_single_task(self, task: CalendarTask, summary: BatchSummary) -> None:
         task_label = f"{task.university_code}({task.academic_year})"
         try:
-            prep: PreprocessedDocument = await asyncio.to_thread(
-                preprocess_calendar_file,
-                task.local_file_path,
-                task.university_name,
-                task.academic_year,
+            staging_path = self._resolve_staging_path(task)
+
+            # Step 1: staging/*.html（優先）または raw ファイルから LLM 入力を構築
+            prep: PreprocessedDocument | None = await load_for_extraction(
+                raw_file_path=task.local_file_path,
+                staging_html_path=staging_path,
+                university_name=task.university_name,
+                academic_year=task.academic_year,
+                require_reviewed=self.require_reviewed,
             )
 
+            if prep is None:
+                logger.info("[SKIP-UNREVIEWED] 未レビューのためスキップ: %s", task_label)
+                summary.skipped_unreviewed += 1
+                return
+
+            # Step 2: ハッシュ重複チェック（staging/*.html の手動修正もハッシュ変化で検知）
             if not self.force_reextract and self._is_already_processed(prep.content_hash):
-                logger.info("[SKIP] 未変更ファイルのためスキップ: %s", task_label)
+                logger.info("[SKIP-UNCHANGED] 変更なしのためスキップ: %s", task_label)
                 summary.skipped_unchanged += 1
                 return
 
+            # Step 3: Pydantic AI による並列構造化抽出
             async with self.semaphore:
                 logger.info("[EXTRACT] 抽出開始 (%s): %s", prep.source_type, task_label)
                 deps = ExtractionDeps(
@@ -86,6 +116,7 @@ class CalendarBatchRunner:
                 )
                 extraction: AcademicCalendarExtraction = result.output
 
+            # Step 4: SQLite への排他的 Upsert 永続化
             async with self.db_write_lock:
                 event_count = self._upsert_extraction(task, prep, extraction)
 
@@ -129,7 +160,7 @@ class CalendarBatchRunner:
                         source_type=prep.source_type,
                         content_hash=prep.content_hash,
                         local_file_path=str(task.local_file_path),
-                        extracted_markdown=prep.extracted_markdown,
+                        extracted_markdown=prep.extracted_html,
                         fetched_at=now_utc,
                     )
                     session.add(doc)
@@ -139,7 +170,7 @@ class CalendarBatchRunner:
                     doc.source_type = prep.source_type
                     doc.content_hash = prep.content_hash
                     doc.local_file_path = str(task.local_file_path)
-                    doc.extracted_markdown = prep.extracted_markdown
+                    doc.extracted_markdown = prep.extracted_html
                     doc.fetched_at = now_utc
                     session.execute(
                         delete(AcademicEvent).where(AcademicEvent.document_id == doc.id)

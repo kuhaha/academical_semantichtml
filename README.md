@@ -12,6 +12,17 @@
 (.venv-academical) academical_cli academical_cli normalize --dry-run
 (.venv-academical) academical_cli academical_cli normalize
 
+# 1. 通常変換（複雑レイアウトページのみ自動VLM、単純表はルールベース変換）
+(.venv-academical) academical_cli prepare --manifest data/universities_2026.csv --year 2026
+
+# 2. レイアウト崩れが起きた特定大学だけ全ページ VLM 清書で再生成
+(.venv-academical) academical_cli prepare --manifest data/universities_2026.csv --univ example-u --use-vlm --overwrite
+
+# 3. ブラウザで data/staging/ を確認・修正し review-status="reviewed" にした後、レビュー済みのみ抽出
+(.venv-academical) academical_cli extract --manifest data/universities_2026.csv --year 2026 --reviewed-only
+
+# 4. レビュー進捗とDB正規化率を確認
+(.venv-academical) academical_cli status
 ```
 
 ```shell

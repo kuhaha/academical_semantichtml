@@ -9,6 +9,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 load_dotenv()
 
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -30,6 +31,10 @@ class Settings(BaseSettings):
     normalize_model: str = Field(
         default="openai:gpt-4o-mini",
         description="表記ゆれクラスタリング・名寄せに使うモデル",
+    )
+    layouthtml_model: str = Field(
+        default="openai:gpt-4o",
+        description="学年暦のレイアウト解析・HTML構造化に使うモデル",        
     )
     embedding_model: str = Field(
         default="openai:text-embedding-3-small",
