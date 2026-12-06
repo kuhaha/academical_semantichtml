@@ -1,0 +1,152 @@
+[
+  {
+    "code": "SPRING_SEMESTER_START",
+    "standard_name": "前期（春学期）授業開始",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "SPRING_SEMESTER_END",
+    "standard_name": "前期（春学期）授業終了",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "FALL_SEMESTER_START",
+    "standard_name": "後期（秋学期）授業開始",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "FALL_SEMESTER_END",
+    "standard_name": "後期（秋学期）授業終了",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "QUARTER_1_START",
+    "standard_name": "第1クォーター授業開始",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "QUARTER_1_END",
+    "standard_name": "第1クォーター授業終了",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "QUARTER_2_START",
+    "standard_name": "第2クォーター授業開始",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "QUARTER_2_END",
+    "standard_name": "第2クォーター授業終了",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "QUARTER_3_START",
+    "standard_name": "第3クォーター授業開始",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "QUARTER_3_END",
+    "standard_name": "第3クォーター授業終了",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "QUARTER_4_START",
+    "standard_name": "第4クォーター授業開始",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "QUARTER_4_END",
+    "standard_name": "第4クォーター授業終了",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "INTENSIVE_COURSE_PERIOD",
+    "standard_name": "集中講義期間",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "MAKEUP_CLASS_DAY",
+    "standard_name": "補講日・授業予備日",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "HOLIDAY_CLASS_DAY",
+    "standard_name": "祝日授業実施日・曜日振替授業日",
+    "major_category": "学期・授業"
+  },
+  {
+    "code": "SPRING_EXAM_PERIOD",
+    "standard_name": "前期（春学期）定期試験期間",
+    "major_category": "試験・成績"
+  },
+  {
+    "code": "FALL_EXAM_PERIOD",
+    "standard_name": "後期（秋学期）定期試験期間",
+    "major_category": "試験・成績"
+  },
+  {
+    "code": "MAKEUP_EXAM_PERIOD",
+    "standard_name": "追試験・再試験期間",
+    "major_category": "試験・成績"
+  },
+  {
+    "code": "GRADE_ANNOUNCEMENT",
+    "standard_name": "成績発表日",
+    "major_category": "試験・成績"
+  },
+  {
+    "code": "NEW_STUDENT_ORIENTATION",
+    "standard_name": "新入生オリエンテーション・ガイダンス",
+    "major_category": "履修・手続き"
+  },
+  {
+    "code": "SPRING_COURSE_REGISTRATION",
+    "standard_name": "前期（春学期）履修登録期間",
+    "major_category": "履修・手続き"
+  },
+  {
+    "code": "FALL_COURSE_REGISTRATION",
+    "standard_name": "後期（秋学期）履修登録期間",
+    "major_category": "履修・手続き"
+  },
+  {
+    "code": "SUMMER_BREAK",
+    "standard_name": "夏季休業期間",
+    "major_category": "休業・祝日"
+  },
+  {
+    "code": "WINTER_BREAK",
+    "standard_name": "冬季休業期間",
+    "major_category": "休業・祝日"
+  },
+  {
+    "code": "SPRING_BREAK",
+    "standard_name": "学年末（春季）休業期間",
+    "major_category": "休業・祝日"
+  },
+  {
+    "code": "FOUNDATION_DAY",
+    "standard_name": "開学記念日・創立記念日",
+    "major_category": "休業・祝日"
+  },
+  {
+    "code": "ENTRANCE_CEREMONY",
+    "standard_name": "入学式",
+    "major_category": "式典・行事"
+  },
+  {
+    "code": "GRADUATION_CEREMONY",
+    "standard_name": "卒業式・学位記授与式",
+    "major_category": "式典・行事"
+  },
+  {
+    "code": "UNIVERSITY_FESTIVAL",
+    "standard_name": "大学祭・学園祭期間",
+    "major_category": "式典・行事"
+  },
+  {
+    "code": "ENTRANCE_EXAM_PERIOD",
+    "standard_name": "入学試験実施期間（休講・入構制限）",
+    "major_category": "入試・その他"
+  }
+]

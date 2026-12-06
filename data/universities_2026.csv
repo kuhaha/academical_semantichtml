@@ -1,0 +1,12 @@
+university_code,university_name,academic_year,source_url,local_file_path
+kyusan-u,九州産業大学,2026,https://www.kyusan-u.ac.jp/eas/pdf/gakunenreki_r8.pdf,data/raw/kyusan-u/2026/calendar.pdf
+kyutech,九州工業大学,2026,https://www.tobata.kyutech.ac.jp/wp-content/uploads/2026/09/511d0f51ffed8b804bb650d0e16b38d3.pdf,data/raw/kyutech/2026/calendar.pdf
+miyazaki-u,宮崎大学,2026,https://www.miyazaki-u.ac.jp/manabi-jim/2026jugyounittei.pdf,data/raw/miyazaki-u/2026/calendar.pdf
+kumamoto-u,熊本大学,2026,https://www.kumamoto-u.ac.jp/daigakuseikatsu/kyoumu/yotei,data/raw/kumamoto-u/2026/calendar.pdf
+saga-u,佐賀大学,2026,https://www.sc.admin.saga-u.ac.jp/gakunen_reki_r08_1.pdf,data/raw/saga-u/2026/calendar.pdf
+kagoshima-u,鹿児島大学,2026,https://www.kagoshima-u.ac.jp/education/4452d6e7210e1c1c461ca256c98fc35a4f38c365.pdf,data/raw/kagoshima-u/2026/calendar.pdf
+oita-u,大分大学,2026,https://www.oita-u.ac.jp/000069421.pdf,data/raw/oita-u/2026/calendar.pdf
+nagasaki-u,長崎大学,2026,https://www.nagasaki-u.ac.jp/ja/campuslife/course/general/event/file/R08calendar.pdf,data/raw/nagasaki-u/2026/calendar.pdf
+u-ryukyu,琉球大学,2026,https://www.u-ryukyu.ac.jp/wp-content/uploads/2025/12/789e1e2656046b3f6a3dbc313826fc65.pdf,data/raw/u-ryukyu/2026/calendar.pdf
+fukuok-edu,福岡教育大学,2026,https://www.fukuoka-edu.ac.jp/campuslife/glb0i0000000128k-att/u28vtn0000002jsg.pdf,data/raw/fukuoka-edu/2026/calendar.pdf
+kyushu-u,九州大学,2026,https://www.isee.kyushu-u.ac.jp/wp/wp-content/uploads/2026gakunenreki.pdf,data/raw/kyushu-u/2026/calendar.pdf

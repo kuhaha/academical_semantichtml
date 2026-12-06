@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "academic-calendar-curation"
+version = "0.1.0"
+description = "日本の大学学年暦の収集・構造化抽出・表現正規化パイプライン"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "pydantic-ai>=0.0.14",
+    "sqlalchemy>=2.0.35",
+    "beautifulsoup4>=4.12.3",
+    "markdownify>=0.13.1",
+    "pymupdf>=1.24.10",
+    "pymupdf4llm>=0.0.17",
+    "numpy>=1.26.4",
+    "scipy>=1.14.0",
+    "httpx>=0.27.2",
+]
+
+[project.optional-dependencies]
+# ローカルで日本語埋め込みモデル（例: intfloat/multilingual-e5-small）を使う場合
+local-embed = [
+    "sentence-transformers>=3.1.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+academical_cli = "academical_pipeline.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["academical_pipeline"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
