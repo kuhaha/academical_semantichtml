@@ -2,24 +2,22 @@
 # install dependencies and `academical` cli
 (.venv-academical) pip install -e ".[dev]" 
 
-# SQLiteテーブルの初期化と初期マスタ投入
+# 1. SQLiteテーブルの初期化と初期マスタ投入
 (.venv-academical) academical_cli init
 
-# HTML/PDFから学年暦イベントを抽出してDB保存
-(.venv-academical) academical_cli extact --manifest data/universities_2026.csv --year 2026 --concurrency 3
-
-# 未分類イベントの表現正規化・マッピング実行
-(.venv-academical) academical_cli academical_cli normalize --dry-run
-(.venv-academical) academical_cli academical_cli normalize
-
-# 1. 通常変換（複雑レイアウトページのみ自動VLM、単純表はルールベース変換）
+# 2. HTML/PDFを中間表現へ変換
+# 通常変換（複雑レイアウトページのみ自動VLM、単純表はルールベース変換）
 (.venv-academical) academical_cli prepare --manifest data/universities_2026.csv --year 2026
 
-# 2. レイアウト崩れが起きた特定大学だけ全ページ VLM 清書で再生成
+# レイアウト崩れが起きた特定大学だけ全ページ VLM 清書で再生成
 (.venv-academical) academical_cli prepare --manifest data/universities_2026.csv --univ example-u --use-vlm --overwrite
 
-# 3. ブラウザで data/staging/ を確認・修正し review-status="reviewed" にした後、レビュー済みのみ抽出
+# ブラウザで data/staging/ を確認・修正し review-status="reviewed" にした後、レビュー済みのみ抽出
 (.venv-academical) academical_cli extract --manifest data/universities_2026.csv --year 2026 --reviewed-only
+
+# 3. 未分類イベントの表現正規化・マッピング実行
+(.venv-academical) academical_cli academical_cli normalize --dry-run
+(.venv-academical) academical_cli academical_cli normalize
 
 # 4. レビュー進捗とDB正規化率を確認
 (.venv-academical) academical_cli status
